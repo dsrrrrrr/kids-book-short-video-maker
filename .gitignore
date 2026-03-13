@@ -1,0 +1,31 @@
+# Local secrets and machine-specific config
+.env
+.env.*
+*.local
+*.local.*
+*.secret
+*.secret.*
+references/config.yaml
+references/config.local.yaml
+references/config.*.local.yaml
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Generated outputs and temporary files
+outputs/
+D
+ffmpeg-*.log
+*.log
+*.tmp
+*.bak
+
+# Downloaded toolchains and build artifacts
+tools/ffmpeg/

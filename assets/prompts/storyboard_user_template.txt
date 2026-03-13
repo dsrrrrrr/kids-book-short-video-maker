@@ -1,0 +1,23 @@
+请把下面故事改写成 JSON：
+
+{{
+  "scenes": [
+    {{
+      "scene_id": "scene_01",
+      "narration": "...",
+      "subtitle": "...",
+      "image_prompt": "...",
+      "motion": "pan_left"
+    }}
+  ]
+}}
+
+要求：
+- 场景数在 {min_scenes}-{max_scenes} 之间。
+- narration 适合儿童旁白。
+- subtitle 是 narration 的短版本。
+- image_prompt 只描述画面，不写镜头参数。
+- motion 只能使用 pan_left, pan_right, zoom_in, zoom_out, float。
+
+故事正文：
+{story_text}

@@ -1,0 +1,15 @@
+请根据模式 {mode} 调整下面分镜的 narration 和 subtitle，使整片更接近 {target_duration_sec} 秒。
+
+返回格式：
+{{
+  "scenes": [
+    {{
+      "scene_id": "scene_01",
+      "narration": "...",
+      "subtitle": "..."
+    }}
+  ]
+}}
+
+原始 scenes JSON：
+{scenes_json}

@@ -1,0 +1,115 @@
+pipeline:
+  timezone: "Asia/Shanghai"
+  target_duration_sec: 90
+  min_duration_sec: 75
+  max_duration_sec: 105
+  min_scenes: 8
+  max_scenes: 12
+  out_video_name: "video.mp4"
+  out_subtitle_name: "subtitle.srt"
+  out_cover_name: "cover.png"
+  out_script_name: "script.json"
+  out_status_name: "pipeline_status.json"
+
+llm:
+  provider: "volc_ark_responses"
+  base_url: "https://ark.cn-beijing.volces.com/api/v3"
+  endpoint: "https://ark.cn-beijing.volces.com/api/v3/responses"
+  api_key: ""
+  api_key_env: "ARK_API_KEY"
+  model: "doubao-seed-2-0-lite-260215"
+  timeout_sec: 120
+  temperature: 0.7
+  stream: false
+  top_p: 0.9
+  max_tokens: 2048
+
+image:
+  provider: "volc_ark_image"
+  base_url: "https://ark.cn-beijing.volces.com/api/v3"
+  endpoint: "https://ark.cn-beijing.volces.com/api/v3/images/generations"
+  api_key: ""
+  api_key_env: "ARK_API_KEY"
+  model: "doubao-seedream-4-5-251128"
+  size: "2K"
+  extra_body:
+    aspect_ratio: "9:16"
+    sequential_image_generation: "disabled"
+    stream: false
+  response_format: "url"
+  watermark: true
+  timeout_sec: 180
+  retries_per_scene: 2
+
+tts:
+  provider: "volc_doubao_tts_sse"
+  base_url: "https://openspeech.bytedance.com/api/v3"
+  endpoint: "https://openspeech.bytedance.com/api/v3/tts/unidirectional"
+  api_key: ""
+  app_id: ""
+  app_id_env: "VOLC_TTS_APP_ID"
+  access_key: ""
+  access_key_env: "VOLC_TTS_ACCESS_KEY"
+  resource_id: "seed-tts-2.0"
+  model: "seed-tts-2.0"
+  speaker: "zh_female_xiaoxue_uranus_bigtts"
+  namespace: "BidirectionalTTS"
+  user_id: "kids-book-short-video-maker"
+  response_format: "mp3"
+  sample_rate: 24000
+  speech_rate: 0
+  loudness_rate: 0
+  chars_per_sec_estimate: 4.0
+  timeout_sec: 300
+  retries_per_scene: 2
+
+render:
+  width: 720
+  height: 1280
+  fps: 25
+  scene_fade_sec: 0.35
+  scene_tail_pad_sec: 0.20
+  final_scene_tail_pad_sec: 0.40
+  subtitle_font_file: "ziti/probe/ZCOOLKuaiLe-Regular.ttf"
+  subtitle_font: "ZCOOL KuaiLe"
+  subtitle_font_size: 36
+  subtitle_margin_v: 40
+  subtitle_spacing: 1.4
+  subtitle_bold: false
+  subtitle_scale_x: 100
+  subtitle_scale_y: 100
+  subtitle_primary_color: "#FFFFFF"
+  subtitle_outline_color: "#000000"
+  subtitle_outer_glow_color: "#FFD6E7"
+  subtitle_outline_width: 2.0
+  subtitle_outer_glow_width: 5.0
+  ffmpeg:
+    auto_download: true
+    cache_dir: "tools/ffmpeg"
+    download_url: "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+
+quality_gate:
+  subtitle_coverage_min: 0.95
+  max_subtitle_lines: 1
+  timeline_consistency_tolerance_sec: 0.20
+  subtitle_audio_sync_tolerance_sec: 0.20
+  banned_words:
+    - "horror"
+    - "gore"
+    - "violence"
+    - "adult"
+    - "nsfw"
+    - "logo"
+    - "watermark"
+  require_image_safety: false
+
+corpus:
+  index_file: "assets/story_corpus/index.json"
+  allow_llm_fallback: true
+
+embedding:
+  base_url: "http://192.168.10.80:11434/api"
+  endpoint: "http://192.168.10.80:11434/api/embed"
+  api_key: ""
+  model: "qwen3-embedding:0.6b"
+  fallback_model: "mxbai-embed-large:latest"

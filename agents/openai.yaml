@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kids Book Short Video Maker"
+  short_description: "Auto-generate 90s storybook cartoon videos from stories."
+  default_prompt: "Use $kids-book-short-video-maker to turn a Chinese story into a 90-second storybook cartoon video with script, subtitles, and cover."
